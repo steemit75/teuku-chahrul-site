@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brief Berhasil - Teuku Chahrul</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --font-main: 'Inter', system-ui, sans-serif;
+      --font-display: 'Montserrat', 'Inter', system-ui, sans-serif;
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --ink: #111316;
+      --muted: #6b7280;
+      --accent: #7c4dff;
+      --success: #3E792B;
+      --shadow-md: 0 8px 30px rgba(0,0,0,.08);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      font-family: var(--font-main);
+      color: var(--ink);
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 40px 28px 32px;
+      text-align: center;
+      animation: fadeUp .5s ease both;
+    }
+
+    .icon-success {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4ade80, #22c55e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 8px 24px rgba(34,197,94,.25);
+    }
+
+    .icon-success svg {
+      width: 36px;
+      height: 36px;
+      stroke: #fff;
+      stroke-width: 3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -.035em;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .sub {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 360px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+
+    .summary-box {
+      background: #f9fafb;
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+
+    .summary-box .row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 5px 0;
+      gap: 12px;
+    }
+
+    .summary-box .row .sl {
+      color: var(--muted);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .summary-box .row .sv {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-all;
+    }
+
+    .summary-box .divider {
+      height: 1px;
+      background: #e5e7eb;
+      margin: 8px 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      height: 50px;
+      padding: 0 28px;
+      border-radius: 999px;
+      font-family: var(--font-main);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all .25s ease;
+    }
+
+    .btn-wa {
+      background: #25D366;
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(37,211,102,.30);
+    }
+
+    .btn-wa:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(37,211,102,.40);
+      filter: brightness(1.05);
+    }
+
+    .btn-home {
+      background: #111316;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,.12);
+      margin-top: 12px;
+    }
+
+    .btn-home:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0,0,0,.18);
+    }
+
+    .note-small {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 16px;
+      font-weight: 500;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 420px) {
+      .card {
+        padding: 28px 18px 24px;
+        border-radius: 20px;
+      }
+
+      .icon-success {
+        width: 60px;
+        height: 60px;
+      }
+
+      .icon-success svg {
+        width: 30px;
+        height: 30px;
+      }
+
+      h1 {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="icon-success">
+        <svg viewBox="0 0 24 24">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+
+      <h1>Brief Berhasil Dikirim!</h1>
+      <p class="sub">Terima kasih, brief kamu sudah masuk. Silakan lanjut hubungi saya lewat WhatsApp.</p>
+
+      <div class="summary-box" id="summaryBox">
+        <!-- diisi oleh JS -->
+      </div>
+
+      <a class="btn btn-wa" id="waLink" href="https://wa.me/628xxxxxxxxxx?text=Halo%20Teuku%20Chahrul%2C%20saya%20sudah%20kirim%20brief%20lewat%20form." target="_blank" rel="noopener noreferrer">
+        💬 Hubungi via WhatsApp
+      </a>
+
+      <a class="btn btn-home" href="index.html">
+        ← Kembali ke Home
+      </a>
+
+      <div class="note-small">Brief kamu sudah tercatat. Simpan nomor WA di atas untuk komunikasi selanjutnya.</div>
+    </div>
+  </div>
+
+  <script>
+    // Parse query params
+    const params = new URLSearchParams(window.location.search);
+    const pkg = params.get('pkg') || 'All-in Lite';
+    const price = params.get('price') || 'Rp 4.500.000';
+    const brand = params.get('brand') || '-';
+    const pic = params.get('pic') || '-';
+    const email = params.get('email') || '-';
+    const wa = params.get('wa') || '-';
+    const tipe = params.get('tipe') || '-';
+    const brief = params.get('brief') || '-';
+
+    // Build summary
+    const summaryBox = document.getElementById('summaryBox');
+    summaryBox.innerHTML = `
+      <div class="row"><span class="sl">Paket</span><span class="sv">${pkg}</span></div>
+      <div class="row"><span class="sl">Harga</span><span class="sv">${price}</span></div>
+      <div class="divider"></div>
+      <div class="row"><span class="sl">Tipe</span><span class="sv">${tipe}</span></div>
+      <div class="row"><span class="sl">Brand</span><span class="sv">${brand}</span></div>
+      <div class="row"><span class="sl">PIC</span><span class="sv">${pic}</span></div>
+      <div class="row"><span class="sl">Email</span><span class="sv">${email}</span></div>
+      <div class="row"><span class="sl">WA</span><span class="sv">${wa}</span></div>
+      <div class="divider"></div>
+      <div class="row"><span class="sl">Brief</span><span class="sv">${brief.substring(0, 80)}${brief.length > 80 ? '...' : ''}</span></div>
+    `;
+
+    // Optional: Pre-fill WhatsApp message
+    const waLink = document.getElementById('waLink');
+    const encodedMsg = encodeURIComponent(
+      `Halo Teuku Chahrul! Saya sudah kirim brief kolaborasi.\n\nPaket: ${pkg}\nBrand: ${brand}\nPIC: ${pic}\nEmail: ${email}\n\nBrief: ${brief.substring(0, 200)}`
+    );
+    waLink.href = `https://wa.me/628xxxxxxxxxx?text=${encodedMsg}`;
+  </script>
+</body>
+</html>

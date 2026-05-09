@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teuku Chahrul - CV / Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Condensed:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@500;600;700;800;900&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #eef4f4;
+      font-family: 'Inter', Arial, Helvetica, sans-serif;
+      color: #111316;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 60px;
+    }
+
+    .cv-wrap {
+      width: 100%;
+      max-width: 900px;
+      background: #ffffff;
+      border-radius: 30px;
+      box-shadow: 0 20px 50px rgba(18,30,40,0.12);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ===== BACK BUTTON ===== */
+    .cv-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 32px 12px;
+      border-bottom: 1px solid rgba(62,121,43,0.08);
+    }
+
+    .cv-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #6f767c;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .cv-back:hover {
+      color: #3E792B;
+    }
+
+    .cv-back svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .cv-top-label {
+      font-family: 'Roboto Condensed', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #3E792B;
+    }
+
+    /* ===== TWO-COLUMN LAYOUT ===== */
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 600px;
+    }
+
+    /* ===== LEFT COLUMN (sidebar) ===== */
+    .cv-sidebar {
+      background: rgba(62,121,43,0.04);
+      padding: 32px 24px 36px;
+      border-right: 1px solid rgba(62,121,43,0.08);
+    }
+
+    .profile-photo-frame {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 5px solid #3E792B;
+      overflow: hidden;
+      background: #ffffff;
+      margin: 0 auto 20px;
+      box-shadow: 0 8px 20px rgba(62,121,43,0.15);
+    }
+
+    .portfolio-photo {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .cv-sidebar-name {
+      text-align: center;
+      font-family: 'Montserrat', 'Inter', Arial, sans-serif;
+      font-size: 20px;
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: #111316;
+      margin-bottom: 2px;
+    }
+
+    .cv-sidebar-role {
+      text-align: center;
+      font-family: 'Roboto Condensed', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: #3E792B;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .cv-sidebar-location {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 400;
+      color: #6f767c;
+      margin-bottom: 28px;
+    }
+
+    .cv-section-title {
+      font-family: 'Montserrat', 'Inter', Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #3E792B;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid rgba(62,121,43,0.12);
+    }
+
+    .cv-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: #30373b;
+      margin-bottom: 10px;
+    }
+
+    .cv-contact-item svg {
+      flex: 0 0 16px;
+      width: 16px;
+      height: 16px;
+      color: #3E792B;
+    }
+
+    .cv-contact-item a {
+      color: #30373b;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .cv-contact-item a:hover {
+      color: #3E792B;
+    }
+
+    .cv-sidebar-skill-item {
+      font-family: 'Roboto Condensed', Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1b1f22;
+      padding: 6px 12px;
+      background: rgba(255,255,255,0.7);
+      border-radius: 8px;
+      margin-bottom: 6px;
+      border-left: 3px solid #3E792B;
+    }
+
+    .cv-sidebar-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .cv-sidebar-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(62,121,43,0.08);
+      color: #3E792B;
+      font-family: 'Roboto Condensed', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+    }
+
+    /* ===== RIGHT COLUMN (main) ===== */
+    .cv-main {
+      padding: 32px 32px 36px;
+    }
+
+    .cv-main-header {
+      margin-bottom: 28px;
+    }
+
+    .cv-main-header h1 {
+      font-family: 'Montserrat', 'Inter', Arial, sans-serif;
+      font-size: 34px;
+      line-height: 1.0;
+      font-weight: 900;
+      letter-spacing: -0.06em;
+      text-transform: uppercase;
+      color: #111316;
+      margin-bottom: 4px;
+    }
+
+    .cv-main-header .role-line {
+      font-family: 'Roboto Condensed', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #3E792B;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .cv-main-header .location-line {
+      font-size: 13px;
+      font-weight: 400;
+      color: #6f767c;
+      margin-top: 2px;
+    }
+
+    .cv-desc {
+      font-size: 13px;
+      line-height: 1.7;
+      font-weight: 400;
+      color: #30373b;
+      margin-bottom: 28px;
+    }
+
+    .cv-main-section {
+      margin-bottom: 28px;
+    }
+
+    .cv-main-section-title {
+      font-family: 'Montserrat', 'Inter', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: #3E792B;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid rgba(62,121,43,0.12);
+    }
+
+    .cv-exp-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .cv-exp-year {
+      flex: 0 0 60px;
+      font-family: 'Roboto Condensed', Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #3E792B;
+      letter-spacing: -0.01em;
+      padding-top: 1px;
+    }
+
+    .cv-exp-detail h4 {
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #111316;
+      margin-bottom: 2px;
+    }
+
+    .cv-exp-detail .exp-place {
+      font-size: 12px;
+      font-weight: 600;
+      color: #3E792B;
+      margin-bottom: 4px;
+    }
+
+    .cv-exp-detail p {
+      font-size: 12px;
+      line-height: 1.55;
+      font-weight: 400;
+      color: #565d62;
+    }
+
+    .cv-edu-item {
+      margin-bottom: 14px;
+    }
+
+    .cv-edu-item h4 {
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #111316;
+      margin-bottom: 2px;
+    }
+
+    .cv-edu-item .edu-place {
+      font-size: 12px;
+      font-weight: 600;
+      color: #3E792B;
+      margin-bottom: 2px;
+    }
+
+    .cv-edu-item .edu-year {
+      font-size: 11px;
+      font-weight: 400;
+      color: #6f767c;
+    }
+
+    /* ===== CTA FOOTER ===== */
+    .cv-cta {
+      text-align: center;
+      padding: 24px 20px;
+      border-top: 1px solid rgba(62,121,43,0.08);
+    }
+
+    .cv-cta p {
+      font-size: 13px;
+      font-weight: 500;
+      color: #30373b;
+      margin-bottom: 14px;
+    }
+
+    .cta-home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 200px;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: #3E792B;
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 18px rgba(62,121,43,0.25);
+      transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+    }
+
+    .cta-home-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(62,121,43,0.38);
+      filter: brightness(1.05);
+    }
+
+    .cv-footer {
+      text-align: center;
+      padding: 14px 20px 20px;
+      font-size: 11px;
+      font-weight: 400;
+      color: #8a8f92;
+      border-top: 1px solid rgba(62,121,43,0.06);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 680px) {
+      body { padding: 20px 12px 40px; }
+      .cv-grid { grid-template-columns: 1fr; }
+      .cv-sidebar {
+        border-right: none;
+        border-bottom: 1px solid rgba(62,121,43,0.08);
+        padding: 24px 20px 28px;
+      }
+      .profile-photo-frame { width: 110px; height: 110px; }
+      .cv-main { padding: 24px 20px 28px; }
+      .cv-main-header h1 { font-size: 26px; }
+      .cv-top-bar { padding: 14px 20px 10px; }
+    }
+
+    @media (max-width: 420px) {
+      .profile-photo-frame { width: 90px; height: 90px; }
+      .cv-sidebar { padding: 20px 16px 24px; }
+      .cv-main { padding: 20px 16px 24px; }
+      .cv-main-header h1 { font-size: 22px; }
+      .cv-exp-item { flex-direction: column; gap: 4px; }
+      .cv-exp-year { flex: none; }
+      .cta-home-btn { min-width: 160px; height: 40px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-wrap">
+    <!-- TOP BAR -->
+    <div class="cv-top-bar">
+      <a href="index.html" class="cv-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        Kembali
+      </a>
+      <span class="cv-top-label">CV / Portfolio</span>
+    </div>
+
+    <!-- TWO-COLUMN LAYOUT -->
+    <div class="cv-grid">
+      <!-- LEFT COLUMN -->
+      <aside class="cv-sidebar">
+        <div class="profile-photo-frame">
+          <img src="/assets/portfolio-photo.png" alt="Teuku Chahrul" class="portfolio-photo">
+        </div>
+        <div class="cv-sidebar-name">Teuku Chahrul</div>
+        <div class="cv-sidebar-role">YouTube AdSense Mentor</div>
+        <div class="cv-sidebar-location">📍 Lhokseumawe, Aceh</div>
+
+        <div class="cv-section-title">Kontak</div>
+        <div class="cv-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+          <span>Lhokseumawe, Aceh, Indonesia</span>
+        </div>
+        <div class="cv-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4L12 10.5 2 4v16h20V4z"/><path d="M2 4l10 6.5L22 4"/></svg>
+          <a href="mailto:teuku.chahrul@example.com">teuku.chahrul@example.com</a>
+        </div>
+        <div class="cv-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.8a2.7 2.7 0 0 0-.8-2 12 12 0 0 0 3.5-8.5c0-2.2-1-4.3-2.5-5.8A12 12 0 0 0 12 0C9.7 0 7.5.7 5.8 2.2a8 8 0 0 0-2.6 5.8 12 12 0 0 0 3.5 8.5 2.7 2.7 0 0 0-.7 2v3.8"/></svg>
+          <a href="https://www.instagram.com/teuku_chahrul/" target="_blank" rel="noopener">@teuku_chahrul</a>
+        </div>
+        <div class="cv-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v10.4a4.1 4.1 0 1 1-3.7-4.08"/><path d="M14 4.5c1.1 2.7 2.8 4.1 5 4.35"/></svg>
+          <a href="https://www.tiktok.com/@teuku.chahrul" target="_blank" rel="noopener">@teuku.chahrul</a>
+        </div>
+
+        <div style="margin-top:24px;">
+          <div class="cv-section-title">Keahlian</div>
+          <div class="cv-sidebar-skill-item">YouTube AdSense Strategy</div>
+          <div class="cv-sidebar-skill-item">SEO & CTR Optimization</div>
+          <div class="cv-sidebar-skill-item">Script Writing</div>
+          <div class="cv-sidebar-skill-item">Retention & Watch Time Analysis</div>
+          <div class="cv-sidebar-skill-item">Content Planning (US Audience)</div>
+        </div>
+
+        <div style="margin-top:24px;">
+          <div class="cv-section-title">Fokus</div>
+          <div class="cv-sidebar-tags">
+            <span class="cv-sidebar-tag">AdSense</span>
+            <span class="cv-sidebar-tag">Audience US</span>
+            <span class="cv-sidebar-tag">Script</span>
+            <span class="cv-sidebar-tag">SEO</span>
+            <span class="cv-sidebar-tag">CTR</span>
+            <span class="cv-sidebar-tag">Retention</span>
+            <span class="cv-sidebar-tag">Growth</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN -->
+      <main class="cv-main">
+        <div class="cv-main-header">
+          <h1>TEUKU CHAHRUL / MUHAMMAD SYAHRUL</h1>
+          <div class="role-line">YouTube AdSense Mentor & Content Creator Mentor</div>
+          <div class="location-line">📍 Lhokseumawe, Aceh, Indonesia</div>
+        </div>
+
+        <div class="cv-desc">
+          Halo, saya Teuku Chahrul. Saya fokus membantu creator memahami cara membangun channel YouTube yang lebih rapi, terarah, dan punya peluang berkembang melalui strategi YouTube AdSense, riset topik, penulisan script, optimasi judul, SEO, CTR, retensi penonton, dan analisis performa konten.
+        </div>
+
+        <!-- Pengalaman -->
+        <div class="cv-main-section">
+          <div class="cv-main-section-title">Pengalaman</div>
+
+          <div class="cv-exp-item">
+            <div class="cv-exp-year">2024 — Sekarang</div>
+            <div class="cv-exp-detail">
+              <h4>YouTube AdSense Mentor</h4>
+              <div class="exp-place">Teuku Chahrul Academy</div>
+              <p>Membimbing creator dalam membangun channel YouTube bertarget audience US, meningkatkan RPM AdSense, mengoptimalkan CTR, retensi, dan strategi konten.</p>
+            </div>
+          </div>
+
+          <div class="cv-exp-item">
+            <div class="cv-exp-year">2023 — 2024</div>
+            <div class="cv-exp-detail">
+              <h4>Content Creator & Strategist</h4>
+              <div class="exp-place">YouTube & Social Media</div>
+              <p>Mengelola channel YouTube, melakukan riset topik, menulis script, mengedit video, dan menganalisis performa konten untuk meningkatkan pertumbuhan audience.</p>
+            </div>
+          </div>
+
+          <div class="cv-exp-item">
+            <div class="cv-exp-year">2022 — 2023</div>
+            <div class="cv-exp-detail">
+              <h4>Digital Content Specialist</h4>
+              <div class="exp-place">Freelance</div>
+              <p>Membantu klien mengoptimalkan channel YouTube mereka melalui strategi konten, optimasi SEO, dan analisis data performa video.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pendidikan -->
+        <div class="cv-main-section">
+          <div class="cv-main-section-title">Pendidikan</div>
+
+          <div class="cv-edu-item">
+            <h4>SMK / Sederajat</h4>
+            <div class="edu-place">Lhokseumawe, Aceh</div>
+            <div class="edu-year">—</div>
+          </div>
+
+          <div class="cv-edu-item">
+            <h4>Pelatihan & Sertifikasi YouTube</h4>
+            <div class="edu-place">YouTube Creator Academy</div>
+            <div class="edu-year">2023 — 2024</div>
+          </div>
+        </div>
+
+        <!-- Yang Saya Bantu -->
+        <div class="cv-main-section">
+          <div class="cv-main-section-title">Yang Saya Bantu</div>
+          <ul style="list-style:none;padding:0;display:grid;gap:6px;">
+            <li style="display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.5;color:#30373b;">
+              <span style="flex:0 0 16px;height:16px;display:grid;place-items:center;font-size:9px;font-weight:800;color:#fff;background:#3E792B;border-radius:50%;margin-top:2px;">✓</span>
+              Riset topik dan niche YouTube
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.5;color:#30373b;">
+              <span style="flex:0 0 16px;height:16px;display:grid;place-items:center;font-size:9px;font-weight:800;color:#fff;background:#3E792B;border-radius:50%;margin-top:2px;">✓</span>
+              Penulisan script video yang lebih menarik
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.5;color:#30373b;">
+              <span style="flex:0 0 16px;height:16px;display:grid;place-items:center;font-size:9px;font-weight:800;color:#fff;background:#3E792B;border-radius:50%;margin-top:2px;">✓</span>
+              Optimasi judul dan thumbnail untuk CTR
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.5;color:#30373b;">
+              <span style="flex:0 0 16px;height:16px;display:grid;place-items:center;font-size:9px;font-weight:800;color:#fff;background:#3E792B;border-radius:50%;margin-top:2px;">✓</span>
+              Strategi SEO YouTube
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.5;color:#30373b;">
+              <span style="flex:0 0 16px;height:16px;display:grid;place-items:center;font-size:9px;font-weight:800;color:#fff;background:#3E792B;border-radius:50%;margin-top:2px;">✓</span>
+              Analisis retensi dan watch time
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.5;color:#30373b;">
+              <span style="flex:0 0 16px;height:16px;display:grid;place-items:center;font-size:9px;font-weight:800;color:#fff;background:#3E792B;border-radius:50%;margin-top:2px;">✓</span>
+              Perencanaan konten untuk audience US
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.5;color:#30373b;">
+              <span style="flex:0 0 16px;height:16px;display:grid;place-items:center;font-size:9px;font-weight:800;color:#fff;background:#3E792B;border-radius:50%;margin-top:2px;">✓</span>
+              Optimasi channel agar lebih profesional
+            </li>
+          </ul>
+        </div>
+      </main>
+    </div>
+
+    <!-- CTA -->
+    <div class="cv-cta">
+      <p>Ingin mulai membangun channel YouTube dengan arah yang lebih jelas?</p>
+      <a href="index.html" class="cta-home-btn">KEMBALI KE HOME</a>
+    </div>
+
+    <div class="cv-footer">
+      © 2026 TEUKU CHAHRUL.
+    </div>
+  </div>
+</body>
+</html>
